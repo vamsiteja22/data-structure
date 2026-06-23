@@ -6,7 +6,10 @@ export type DSType =
   | 'trees' 
   | 'graphs' 
   | 'hash-tables' 
-  | 'tries';
+  | 'advanced'
+  | 'sorting'
+  | 'searching'
+  | 'dashboard';
 
 export interface StepDetails {
   stepNumber: number;
@@ -41,6 +44,15 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface InterviewQuestion {
+  id: string;
+  title: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  description: string;
+  hint: string;
+  solution: string;
+}
+
 export interface DSInfo {
   id: DSType;
   name: string;
@@ -50,4 +62,6 @@ export interface DSInfo {
   timeComplexityAvg: string;
   spaceComplexityAvg: string;
   quizzes: QuizQuestion[];
+  interviewQuestions?: InterviewQuestion[];
 }
+
